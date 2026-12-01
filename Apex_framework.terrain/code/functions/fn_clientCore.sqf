@@ -57,7 +57,6 @@ private [
 	'_QS_action_crate_array','_QS_interaction_customizeCrate','_nearInvSite','_QS_module_fuelConsumption_factor_3',
 	'_checkworldtime','_QS_action_names','_QS_cameraOn','_QS_clientRankManager','_QS_clientRankManager_delay',
 	'_QS_module_gearManager_defaultRifle','_QS_radioChannels','_QS_module_radioChannelManager','_QS_module_radioChannelManager_delay','_QS_module_radioChannelManager_checkDelay',
-	'_QS_module_radioChannelManager_nearPrimary','_QS_module_radioChannelManager_nearSecondary','_QS_module_radioChannelManager_nearPrimaryRadius','_QS_module_radioChannelManager_nearSecondaryRadius',
 	'_QS_module_radioChannelManager_primaryChannel','_QS_module_radioChannelManager_secondaryChannel','_QS_module_radioChannelManager_commandChannel',
 	'_QS_module_radioChannelManager_aircraftChannel','_QS_module_radioChannelManager_checkState','_QS_terminalVelocity','_d49','_QS_buttonCtrl',
 	'_QS_module_49Opened','_defaultUniform','_QS_worldName','_QS_worldSize','_QS_pilotBabysitter','_QS_maxTimeOnGround','_QS_warningTimeOnGround','_QS_currentTimeOnGround',
@@ -1027,11 +1026,7 @@ _QS_module_radioChannelManager = TRUE;
 _QS_module_radioChannelManager_delay = 3;
 _QS_module_radioChannelManager_checkDelay = _timeNow + _QS_module_radioChannelManager_delay;
 _QS_module_radioChannelManager_primaryChannel = 3;
-_QS_module_radioChannelManager_nearPrimary = FALSE;
-_QS_module_radioChannelManager_nearPrimaryRadius = 2000;
 _QS_module_radioChannelManager_secondaryChannel = 4;
-_QS_module_radioChannelManager_nearSecondary = FALSE;
-_QS_module_radioChannelManager_nearSecondaryRadius = 1000;
 _QS_module_radioChannelManager_commandChannel = -1;
 _QS_module_radioChannelManager_aircraftChannel = 2;
 _QS_module_radioChannelManager_checkState = {
@@ -5284,40 +5279,13 @@ for '_z' from 0 to 1 step 0 do {
 	if (_QS_module_radioChannelManager) then {
 		if (_timeNow > _QS_module_radioChannelManager_checkDelay) then {
 			if (isNull (uiNamespace getVariable ['QS_client_dialog_menu_roles',displayNull])) then {
-				if ((missionNamespace getVariable 'QS_client_radioChannels_dynamic') # 0) then {
-					if (!(_QS_module_radioChannelManager_nearPrimary)) then {
-						if (((_QS_player distance2D (markerPos 'QS_marker_aoMarker')) < _QS_module_radioChannelManager_nearPrimaryRadius) || {((_QS_player distance2D (missionNamespace getVariable 'QS_evacPosition_1')) < _QS_module_radioChannelManager_nearPrimaryRadius)}) then {
-							_QS_module_radioChannelManager_nearPrimary = _true;
-							[1,_QS_module_radioChannelManager_primaryChannel] call _fn_clientRadio;
-						};
-					} else {
-						if (((_QS_player distance2D (markerPos 'QS_marker_aoMarker')) > _QS_module_radioChannelManager_nearPrimaryRadius) && ((_QS_player distance2D (missionNamespace getVariable 'QS_evacPosition_1')) > _QS_module_radioChannelManager_nearPrimaryRadius)) then {
-							_QS_module_radioChannelManager_nearPrimary = _false;
-							[0,_QS_module_radioChannelManager_primaryChannel] call _fn_clientRadio;
-						};
+				private _missionChannels = missionNamespace getVariable 'QS_client_radioChannels_dynamic';
+				{
+					private _enabled = _missionChannels # _forEachIndex;
+					if (_enabled isNotEqualTo (_x in (missionNamespace getVariable 'QS_client_radioChannels'))) then {
+						[([0,1] select _enabled),_x] call _fn_clientRadio;
 					};
-				} else {
-					if (_QS_module_radioChannelManager_primaryChannel in (missionNamespace getVariable 'QS_client_radioChannels')) then {
-						[0,_QS_module_radioChannelManager_primaryChannel] call _fn_clientRadio;
-					};
-				};
-				if ((missionNamespace getVariable 'QS_client_radioChannels_dynamic') # 1) then {
-					if (!(_QS_module_radioChannelManager_nearSecondary)) then {
-						if (((_QS_player distance2D (markerPos 'QS_marker_sideMarker')) < _QS_module_radioChannelManager_nearSecondaryRadius) || {((_QS_player distance2D (missionNamespace getVariable 'QS_evacPosition_2')) < _QS_module_radioChannelManager_nearSecondaryRadius)}) then {
-							_QS_module_radioChannelManager_nearSecondary = _true;
-							[1,_QS_module_radioChannelManager_secondaryChannel] call _fn_clientRadio;
-						};
-					} else {
-						if (((_QS_player distance2D (markerPos 'QS_marker_sideMarker')) > _QS_module_radioChannelManager_nearSecondaryRadius) && ((_QS_player distance2D (missionNamespace getVariable 'QS_evacPosition_2')) > _QS_module_radioChannelManager_nearSecondaryRadius)) then {
-							_QS_module_radioChannelManager_nearSecondary = _false;
-							[0,_QS_module_radioChannelManager_secondaryChannel] call _fn_clientRadio;
-						};
-					};
-				} else {
-					if (_QS_module_radioChannelManager_secondaryChannel in (missionNamespace getVariable 'QS_client_radioChannels')) then {
-						[0,_QS_module_radioChannelManager_secondaryChannel] call _fn_clientRadio;
-					};
-				};
+				} forEach [_QS_module_radioChannelManager_primaryChannel,_QS_module_radioChannelManager_secondaryChannel];
 				/*/AIRCRAFT/*/
 				if ((['QS_trait_pilot','uavhacker','QS_trait_HQ','QS_trait_fighterPilot','QS_trait_CAS','QS_trait_JTAC'] findIf { _QS_player getUnitTrait _x }) isEqualTo -1) then {
 					if ((missionProfileNamespace getVariable ['QS_client_radioChannel_aircraft',TRUE]) && {[_atcMarkerPos,_tocMarkerPos] call _QS_module_radioChannelManager_checkState}) then {
