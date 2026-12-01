@@ -8099,6 +8099,9 @@ _____________________________________________________________-->
         <Key ID="STR_QS_Menu_234">
             <Original>Emotes (beta)</Original>
         </Key>
+        <Key ID="STR_QS_Menu_235">
+            <Original>Side Mission Base</Original>
+        </Key>
     </Container>
     <Container name="QS_xml_roles">
         <Key ID="STR_QS_Role_000">

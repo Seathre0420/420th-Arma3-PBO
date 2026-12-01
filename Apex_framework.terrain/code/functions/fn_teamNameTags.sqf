@@ -36,6 +36,7 @@ SLT_fnc_enableScript = {
 			params ['_vehicle'];
 			(crew _vehicle) select {
 				(isPlayer _x) &&
+				{!captive _x} &&
 				{!(_x isKindOf 'HeadlessClient_F')} &&
 				{(side (group _x)) isEqualTo (_player getVariable ['QS_unit_side',WEST])} &&
 				{!(_x getVariable ['QS_hidden',FALSE])}
@@ -72,6 +73,7 @@ SLT_fnc_enableScript = {
 				(!isNull _ai) &&
 				{!(_ai isKindOf 'HeadlessClient_F')} &&
 				{!isPlayer _ai} &&
+				{!captive _ai} &&
 				{_ai isNotEqualTo _player} &&
 				{(side (group _ai)) isEqualTo (side (group _player))} &&
 				{!(_ai getVariable ['QS_hidden',FALSE])}
@@ -162,7 +164,14 @@ SLT_fnc_enableScript = {
 				QS_teamNameTagTargets pushBack [_cursorTarget,0.01];
 			};
 		};
-		QS_teamNameTagTargets = QS_teamNameTagTargets select { (!isNull (_x # 0)) && {((_x # 1) > 0)} && {!((_x # 0) in [_player,_cameraOn])} && {!((_x # 0) isKindOf 'HeadlessClient_F')} };
+		QS_teamNameTagTargets = QS_teamNameTagTargets select {
+			private _target = _x # 0;
+			(!isNull _target) &&
+			{(_x # 1) > 0} &&
+			{!(_target in [_player,_cameraOn])} &&
+			{!(_target isKindOf 'HeadlessClient_F')} &&
+			{!(_target isKindOf 'CAManBase' && {captive _target})}
+		};
 		if (QS_teamNameTagTargets isNotEqualTo []) then {
 			private _cursorColor = [_r,_g,_b,1];
 			{

@@ -871,6 +871,9 @@ if (
 ) then {
 	[0] call QS_fnc_zonePreset;
 	['PRESET',0,TRUE] call QS_fnc_deployment;	// Main base
+	if ((markerShape 'marker_sideBase') isNotEqualTo '') then {
+		['PRESET',7] call QS_fnc_deployment;	// Side Mission Base
+	};
 	['PRESET',3] call QS_fnc_deployment;	// Pilot spawn
 	['PRESET',4] call QS_fnc_deployment;	// UAV pilot spawn
 	['PRESET',5] call QS_fnc_deployment;	// Jet pilot spawn
