@@ -593,6 +593,7 @@ if (!isStreamFriendlyUIEnabled) then {
 				private _distance = _cameraOn distance2D _x;
 				if (
 					(isPlayer _x) &&
+					{!captive _x} &&
 					{_distance < _maxUnitIconDistance} &&
 					{((worldToScreen (_x modelToWorldVisual [0,0,0])) isNotEqualTo [])} &&
 					(cameraOn isNotEqualTo (vehicle _x))
@@ -654,6 +655,7 @@ if (!isStreamFriendlyUIEnabled) then {
 				private _unit = _x;
 				if (
 					(_unit isNotEqualTo _player) &&
+					{!captive _unit} &&
 					{!(_unit in _playerGroupUnits)} &&
 					{(side (group _unit)) isEqualTo (side (group _player))} &&
 					{(_cameraOn distance2D _unit) < _maxUnitIconDistance} &&
@@ -707,6 +709,7 @@ if (!isStreamFriendlyUIEnabled) then {
 				_unit = _x;
 				if (
 					(!isNull (group _unit)) &&
+					{!captive _unit} &&
 					{!(_unit isKindOf 'HeadlessClient_F')} &&
 					{((side (group _unit)) isEqualTo (_player getVariable ['QS_unit_side',WEST]))} &&
 					{(_unit isNotEqualTo _player)} &&
