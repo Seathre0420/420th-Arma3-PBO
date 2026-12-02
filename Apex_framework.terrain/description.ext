@@ -1112,6 +1112,12 @@ class CfgSounds {
 		sound[] = {"media\audio\cbrn2.wss",1.0,1};
 		titles[] = {};		
 	};
+	class doorbuzzer
+    {
+        name = "doorbuzzer";
+        sound[] = {"media\audio\doorbuzzer.ogg", 5, 1, 150};
+        titles[] = {};
+    };
 };
 class CfgSFX
 {
