@@ -931,14 +931,16 @@ _QS_saveDate = TRUE;
 _QS_saveDate_delay = _timeNow + 1800;
 _QS_timeAccelerationManager = TRUE;
 // Fixed windows observed on June 1, 2035: dawn 04:00-06:00, dusk 18:00-20:00.
-// Four hours at 6x plus twenty hours at 24x gives a 90-minute day.
+// Dawn and dusk at 6x, day at 12x, and night at 24x give a two-hour cycle.
 private _fn_timeMultiplierForHour = {
 	params ['_hour'];
-	if (((_hour >= 4) && {_hour < 6}) || {(_hour >= 18) && {_hour < 20}}) then {
+	if (((_hour >= 4) && {_hour < 6}) || {(_hour >= 18) && {_hour < 20}}) exitWith {
 		6
-	} else {
-		24
-	}
+	};
+	if ((_hour >= 6) && {_hour < 18}) exitWith {
+		12
+	};
+	24
 };
 _QS_timeAccelerationControl = [dayTime] call _fn_timeMultiplierForHour;
 setTimeMultiplier _QS_timeAccelerationControl;
