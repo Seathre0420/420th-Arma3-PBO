@@ -26,6 +26,10 @@ SLT_fnc_enableScript = {
  
      comment "Add new trails"; 
      private _unit = player; 
+     if (captive _unit) exitWith {
+      TMIAllMapTrails = [];
+      _unit setVariable ["TMILastTrailLocation",nil];
+     };
  
      private _lastTrailLocation = _unit getVariable "TMILastTrailLocation"; 
  
@@ -168,11 +172,11 @@ SLT_fnc_enableScript = {
     if (_showText) then {TMIVisibleVehicleIcons = [];};
     _vehicleList = []; 
     {  
-     if((side group _x) isEqualTo (side group player)) then 
+     if (!captive _x && {(side group _x) isEqualTo (side group player)}) then
      { 
       _pos = _x modelToWorldVisual [0,0,0]; 
       _driver = if (driver vehicle _x isEqualTo objNull) then {effectiveCommander vehicle _x} else {driver vehicle _x}; 
-      if (isNull _driver) then {_driver = _x;};
+      if (isNull _driver || {captive _driver}) then {_driver = _x;};
       _dir = getDir _x; 
       _text = "";
       if (_showText) then {
@@ -312,7 +316,7 @@ SLT_fnc_enableScript = {
          _vehName = getText (configfile >> "CfgVehicles" >> _className >> "displayName"); 
          _text = _vehName; 
          private _vehicle = vehicle _x;
-         private _crew = crew _vehicle;
+         private _crew = (crew _vehicle) select {!captive _x};
          _isSelectedVehicle = (missionNamespace getVariable ["TMISelectedVehicle",objNull]) isEqualTo _vehicle;
          _count = count _crew; 
          _driverName = if (isPlayer _driver) then {
