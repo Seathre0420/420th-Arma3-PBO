@@ -60,7 +60,7 @@ if (_preset isEqualTo 5) then {
 		} forEach [
 			['QS_dynSim_ignore',TRUE,TRUE],
 			['QS_deploy_preset',_preset,TRUE],
-			['QS_deploy_type0',_oldType,FALSE],
+			['QS_deploy_type0',_oldType,TRUE],
 			['QS_logistics',FALSE,TRUE],
 			['QS_logistics_immovable',TRUE,TRUE],
 			['QS_logistics_deployParams',_deployParams,TRUE]
@@ -161,7 +161,7 @@ if (_preset isEqualTo 6) then {
 		} forEach [
 			['QS_dynSim_ignore',TRUE,TRUE],
 			['QS_deploy_preset',_preset,TRUE],
-			['QS_deploy_type0',_oldType,FALSE],
+			['QS_deploy_type0',_oldType,TRUE],
 			['QS_inventory_disabled',TRUE,TRUE],
 			['QS_logistics',FALSE,TRUE],
 			['QS_logistics_immovable',TRUE,TRUE]
@@ -253,7 +253,7 @@ if (_preset isEqualTo 7) then {
 		} forEach [
 			['QS_dynSim_ignore',TRUE,TRUE],
 			['QS_deploy_preset',_preset,TRUE],
-			['QS_deploy_type0',_oldType,FALSE],
+			['QS_deploy_type0',_oldType,TRUE],
 			['QS_inventory_disabled',TRUE,TRUE],
 			['QS_logistics',FALSE,TRUE],
 			['QS_logistics_immovable',TRUE,TRUE]
