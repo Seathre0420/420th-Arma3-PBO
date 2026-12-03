@@ -63,6 +63,7 @@ overrideFeedback = 1; 									// 0: force default handling, 1+: allow custom ha
 unsafeCVL=1;											// Setting to 0 will disable nighttime AO illumination (ambient fire).  https://community.bistudio.com/wiki/createVehicleLocal
 debriefing = 1;
 disableHangarLoadouts = 1;							// 1 disables hangar pylon/loadout selection mission-wide.
+QS_protectTerrainBuildings = 1;
 
 windyCoef = 0.60;										// How strong is wind sound at altitude. https://community.bistudio.com/wiki/enableEnvironment
 
@@ -113,6 +114,8 @@ class CfgFunctions {
 			class perfBegin {file = "code\functions\fn_perfBegin.sqf";};
 			class perfEnd {file = "code\functions\fn_perfEnd.sqf";};
 			class corruptTransformDiagnostics {file = "code\functions\fn_corruptTransformDiagnostics.sqf"; postInit = 1;};
+			class protectTerrainBuildings {file = "code\functions\fn_protectTerrainBuildings.sqf"; postInit = 1;};
+			class idapHouseProtection {file = "code\functions\fn_idapHouseProtection.sqf";};
 			class addWeapon {file = "code\functions\fn_addWeapon.sqf";};
 			class ahScanString {file = "code\functions\fn_ahScanString.sqf";};
 			class attachToRelative {file = "code\functions\fn_attachToRelative.sqf";};

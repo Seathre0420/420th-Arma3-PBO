@@ -217,6 +217,7 @@ class CfgRemoteExec {
 		class QS_fnc_remoteExec {allowedTargets = 0;};
 		class QS_fnc_defendAssault {allowedTargets = 0; jip = 0;};
 		class QS_fnc_aoDamageProtection {allowedTargets = 0; jip = 1;};
+		class QS_fnc_idapHouseProtection {allowedTargets = 0; jip = 1;};
 		class QS_fnc_aoDamageArrival {allowedTargets = 2; jip = 0;};
 		class QS_fnc_aoDamageReleaseAck {allowedTargets = 2; jip = 0;};
 		class QS_fnc_engineerServiceOwner {allowedTargets = 0; jip = 0;};

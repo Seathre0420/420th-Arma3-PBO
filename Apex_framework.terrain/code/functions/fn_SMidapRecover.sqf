@@ -542,6 +542,14 @@ _findHouse = {
 private _currentSceneChance = 0;
 private _house = objNull;
 private _housePosition = [0,0,0];
+private _publishHouse = {
+	params [['_active',objNull]];
+	private _state = [_active];
+	if (!isNull _active && {getObjectType _active == 1}) then {
+		_state = [objNull,getPosWorld _active,typeOf _active];
+	};
+	_state remoteExecCall ['QS_fnc_idapHouseProtection',0,'QS_idapActiveHouse'];
+};
 private _houseFound = FALSE;
 private _findNewLocation = TRUE;
 private _usedPositions = [[-1000,-1000,0]];
@@ -679,6 +687,7 @@ for '_x' from 0 to 1 step 0 do {
 		_initLocation = FALSE;
 		if (_sceneType isEqualTo 0) then {
 			missionNamespace setVariable ['QS_sidemission_building',_house,FALSE];
+			[_house] call _publishHouse;
 			_housePosition = position _house;
 			_houseMarker = createMarker [(format ['QS_marker_house_%1',(str (random 10e3))]),[0,0,0]];
 			_houseMarker setMarkerTextLocal (format ['%1 %2',(toString [32,32,32]),localize 'STR_QS_Marker_036']);
@@ -765,6 +774,7 @@ for '_x' from 0 to 1 step 0 do {
 						['SM_IDAP_UPDATE',[localize 'STR_QS_Notif_091',localize 'STR_QS_Notif_093']] remoteExec ['QS_fnc_showNotification',-2,FALSE];
 						
 						_findNewLocation = TRUE;
+						[] call _publishHouse;
 						_monitorScene = FALSE;
 						_houseFound = FALSE;
 						deleteMarker _houseMarker;
@@ -846,6 +856,7 @@ for '_x' from 0 to 1 step 0 do {
 							['QS_TASK_SM_IDAP_1'] call (missionNamespace getVariable 'BIS_fnc_deleteTask');
 							['SM_IDAP_UPDATE',[localize 'STR_QS_Notif_091',localize 'STR_QS_Notif_095']] remoteExec ['QS_fnc_showNotification',-2,FALSE];
 							_sceneType = 1;
+							[] call _publishHouse;
 							deleteMarker _aidMarker;
 							deleteVehicle (['CONTEXT',_crate,'MISSION_CLEANUP','fn_SMidapRecover.sqf:851',[]] call QS_fnc_vehicleDespawnLog);
 							_crateSpawned = FALSE;
@@ -978,6 +989,7 @@ for '_x' from 0 to 1 step 0 do {
 	};
 	sleep 3;
 };
+[] call _publishHouse;
 {
 	_x setMarkerAlpha 0;
 } count ['QS_marker_sideMarker','QS_marker_sideCircle'];
