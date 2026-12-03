@@ -120,7 +120,7 @@ if (QS_targetBoundingBox_helper isKindOf 'CAManBase' || {isSimpleObject QS_targe
 };
 private _buildRadius = 30;
 if (!isNull _oldParent) then {
-	_buildRadius = (_oldParent getVariable ['QS_logistics_deployParams',[30,30,30,30,100,30,500]]) # 5;
+	_buildRadius = (_oldParent getVariable ['QS_logistics_deployParams',[30,60,30,60,100,30,500]]) # 5;
 };
 {
 	uiNamespace setVariable _x;

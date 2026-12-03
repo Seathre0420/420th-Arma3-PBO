@@ -83,7 +83,7 @@ if (_state isEqualTo 0) exitWith {
 			{
 				_entity removeEventHandler _x;
 			} forEach _deploy_handlers;
-			private _deployParams = _entity getVariable ['QS_logistics_deployParams',[30,30,30,30,100,30,500]];
+			private _deployParams = _entity getVariable ['QS_logistics_deployParams',[30,60,30,60,100,30,500]];
 			_deployParams params [
 				'_deploySafeRadius',
 				'_deployCooldown',
@@ -155,7 +155,7 @@ if (_state isEqualTo 1) exitWith {
 				((_entity setOwner 2) || (diag_tickTime > _timeout))
 			};
 			_vIndex = [_entity] call _findVehicleMonitorIndex;
-			private _deployParams = _entity getVariable ['QS_logistics_deployParams',[30,30,30,30,100,30,500]];
+			private _deployParams = _entity getVariable ['QS_logistics_deployParams',[30,60,30,60,100,30,500]];
 			_deployParams params [
 				'_deploySafeRadius',
 				'_deployCooldown',

@@ -27,7 +27,7 @@ if (!_logisticsPilotContainer && {(['QS_trait_fighterPilot','QS_trait_pilot'] fi
 };
 private _list = (allPlayers - (entities 'HeadlessClient_F')) - [QS_player];
 private _isAdmin = (getPlayerUID player) in (['ALL'] call (missionNamespace getVariable 'QS_fnc_whitelist'));
-private _deployParams = _cursorObject getVariable ['QS_logistics_deployParams',[30,30,30,30,100,30,500]];
+private _deployParams = _cursorObject getVariable ['QS_logistics_deployParams',[30,60,30,60,100,30,500]];
 private _enemySafeDistance = 100;	// To Do: Bake this into params of each deployment
 _deployParams params [
 	'_deploySafeRadius',

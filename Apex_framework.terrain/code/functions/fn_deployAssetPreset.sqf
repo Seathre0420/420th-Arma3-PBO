@@ -40,7 +40,7 @@ if (_preset isEqualTo 5) then {
 		_posi = getPosASL _vehicle;
 		_vectors = [vectorDir _vehicle,vectorUp _vehicle];
 		_customDN = _vehicle getVariable ['QS_ST_customDN',''];
-		_deployParams = _vehicle getVariable ['QS_logistics_deployParams',[30,30,30,30,100,30,500]];
+		_deployParams = _vehicle getVariable ['QS_logistics_deployParams',[30,60,30,60,100,30,500]];
 		_oldVehicle = _vehicle;
 		_oldType = typeOf _vehicle;
 		_oldVehicle setPosASL [0,0,0];
