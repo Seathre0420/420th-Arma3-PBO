@@ -655,7 +655,6 @@ for '_x' from 0 to 1 step 0 do {
 		for '_x' from 0 to 1 step 0 do {
 			_house = [_idapScenePosition,_searchMinRadius,_searchMaxRadius,_validBuildingTypes,_usedPositions] call _findHouse;
 			if (!isNull _house) then {
-				_house allowDamage FALSE;
 				_housePosition = position _house;
 				if ((_usedPositions inAreaArray [_housePosition,300,300,0,FALSE]) isEqualTo []) then {
 					if ((_allPlayers inAreaArray [_housePosition,300,300,0,FALSE]) isEqualTo []) then {
@@ -906,9 +905,6 @@ for '_x' from 0 to 1 step 0 do {
 	};
 	if (!(_unitStabilised)) then {
 		if (time > _enemyCheckDelay) then {
-			if (!isNull _house) then {
-				_house allowDamage FALSE;
-			};
 			_enemyArray2 = _enemyArray2 select {(alive _x)};
 			if (({((alive _x) && (_x isKindOf 'CAManBase'))} count _enemyArray1) < _enemyArray1_threshold) then {
 				_allPlayers = allPlayers;
