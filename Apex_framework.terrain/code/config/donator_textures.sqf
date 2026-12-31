@@ -90,5 +90,6 @@ __________________________________________________________*/
 	['Join or Die','media\images\flags\flag_JoinOrDie.jpg','Mission'],
 	['North Dakota','media\images\flags\flag_North_Dakota.jpg','Mission'],
 	['Russia (Imperial Standard)','media\images\flags\flag_Russia_(ImperialStandard).jpg','Mission'],
-	['Scotland','media\images\flags\flag_scotland.jpg','Mission']
+	['Scotland','media\images\flags\flag_scotland.jpg','Mission'],
+	['Philippines','media\images\flags\flag_Philippines.jpg','Mission']
 ]
