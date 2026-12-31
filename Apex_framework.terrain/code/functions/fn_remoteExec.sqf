@@ -2463,6 +2463,7 @@ if (_case < 100) exitWith {
 	};
 	if (_case isEqualTo 98) then {
 		private _claimedOwner = _this param [1,-1,[0]];
+		if (!isServer || {_claimedOwner <= 2}) exitWith {};
 		private _headlessOwners = (entities 'HeadlessClient_F') apply {owner _x};
 		_headlessOwners = _headlessOwners arrayIntersect _headlessOwners;
 		if !(_claimedOwner in _headlessOwners) exitWith {};
@@ -2483,6 +2484,10 @@ if (_case < 100) exitWith {
 						_grp setVariable [_var,_grp getVariable _var,_claimedOwner];
 					};
 				} forEach _variableWhitelist;
+				// A joining HC missed unit flags sent only to previous AI owners.
+				{
+					_x setVariable ['QS_AI_UNIT_enabled',_x getVariable ['QS_AI_UNIT_enabled',FALSE],_claimedOwner];
+				} forEach (units _grp);
 				_syncedGroups = _syncedGroups + 1;
 			};
 			if (_syncedGroups >= 256) exitWith {};

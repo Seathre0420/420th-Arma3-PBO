@@ -16,7 +16,7 @@ __________________________________________________/*/
 params ['_pos'];
 _worldName = worldName;
 _worldSize = worldSize;
-_allPlayers = allPlayers;
+_allPlayers = allPlayers - (entities 'HeadlessClient_F');
 private _QS_array = [];
 private _minDist = 1200;
 private _maxDist = 3000;

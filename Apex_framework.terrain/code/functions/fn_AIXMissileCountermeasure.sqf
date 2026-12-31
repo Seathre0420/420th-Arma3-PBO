@@ -21,7 +21,7 @@ if (alive (effectiveCommander _vehicle)) then {
 		{(isNull (objectParent _instigator))} &&
 		{((_vehicle distance _shooter) > 1000)} &&
 		{((!((vehicle _shooter) isKindOf 'CAManBase')) && (!((vehicle _shooter) isKindOf 'Static')))} &&
-		{((random 1) > ([0.75,0.5] select ((count allPlayers) > 15)))}
+		{((random 1) > ([0.75,0.5] select ((count (allPlayers - (entities 'HeadlessClient_F'))) > 15)))}
 	) then {
 		(group (effectiveCommander _vehicle)) reveal [_shooter,4];
 		(group (effectiveCommander _vehicle)) reveal [vehicle _shooter,4];

@@ -25,7 +25,7 @@ Returns:
 __________________________________________________/*/
 
 params ['_pos'];
-private _allPlayers = allPlayers;
+private _allPlayers = allPlayers - (entities 'HeadlessClient_F');
 private _unitsEast = units EAST;
 private _QS_array = [];
 private _aoPos = _pos;

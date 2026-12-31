@@ -25,7 +25,7 @@ _worldName = worldName;
 _worldSize = worldSize;
 _arrayVehicles = [];
 _destination = [0,0,0];
-_allPlayers = allPlayers;
+_allPlayers = allPlayers - (entities 'HeadlessClient_F');
 _playerCount = count _allPlayers;
 _playerThreshold = 30;
 if (_worldName isEqualTo 'Tanoa') then {
@@ -190,7 +190,7 @@ if (_vehicleRoadPatrolPositions isNotEqualTo []) then {
 };
 if ((toLowerANSI _vehicleType) in (['classic_reinforcevslingable_1'] call QS_data_listVehicles)) then {
 	if (diag_fps > 15) then {
-		if ((count allPlayers) > 0) then {
+		if ((count (allPlayers - (entities 'HeadlessClient_F'))) > 0) then {
 			if ((random 1) > 0.5) then {
 				if (missionNamespace getVariable ['QS_AI_insertHeli_enabled',FALSE]) then {
 					if (({(alive _x)} count (missionNamespace getVariable ['QS_AI_insertHeli_helis',[]])) < (missionNamespace getVariable ['QS_AI_insertHeli_maxHelis',3])) then {

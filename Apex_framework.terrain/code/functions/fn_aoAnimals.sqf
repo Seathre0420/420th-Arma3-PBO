@@ -12,7 +12,7 @@ Description:
 
 	AO Animals
 ____________________________________________________*/
-if ((count allPlayers) >= 50) exitwith {};
+if ((count (allPlayers - (entities 'HeadlessClient_F'))) >= 50) exitwith {};
 params ['_position','_type','_quantity'];
 private ['_classes','_class','_animal','_animStart'];
 if (_type isEqualTo 'DOG') then {

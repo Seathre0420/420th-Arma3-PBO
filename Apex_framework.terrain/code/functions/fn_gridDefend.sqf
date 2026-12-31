@@ -17,7 +17,7 @@ ____________________________________________________________________________/*/
 missionNamespace setVariable ['QS_grid_defend_active',TRUE,TRUE];
 missionNamespace setVariable ['QS_grid_defend_AIinit',TRUE,TRUE];
 missionNamespace setVariable ['QS_system_restartEnabled',FALSE,FALSE];
-_playersCount = count allPlayers;
+_playersCount = count (allPlayers - (entities 'HeadlessClient_F'));
 _worldName = worldName;
 _worldSize = worldSize;
 _aoPos = missionNamespace getVariable 'QS_aoPos';

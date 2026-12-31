@@ -28,10 +28,11 @@ _pilotType = "O_Helipilot_F";
 _side = EAST;
 _arrayHelicopters = [];
 _grp = createGroup [_side,TRUE];
-_playerCount = count allPlayers;
+private _humans = allPlayers - (entities 'HeadlessClient_F');
+_playerCount = count _humans;
 for '_x' from 0 to 1 step 0 do {
 	_randomPos = [(random _worldSize),(random _worldSize),1000];
-	if ((allPlayers inAreaArray [_randomPos,2000,2000,0,FALSE]) isEqualTo []) exitWith {};
+	if ((_humans inAreaArray [_randomPos,2000,2000,0,FALSE]) isEqualTo []) exitWith {};
 };
 if (_playerCount > 20) then {
 	if (_playerCount > 40) then {

@@ -18,7 +18,7 @@ if (!(missionNamespace getVariable ['QS_enemyUAVSpawningEnabled',FALSE])) exitWi
 private _return = [];
 _centerPos = missionNamespace getVariable 'QS_AOpos';
 _centerRadius = missionNamespace getVariable 'QS_aoSize';
-private _allPlayers = allPlayers;
+private _allPlayers = allPlayers - (entities 'HeadlessClient_F');
 _type = selectRandomWeighted [
 	'o_uav_02_dynamicloadout_f',([0.1,0.5] select ((count _allPlayers) > 15)),
 	'o_uav_01_f',0.5

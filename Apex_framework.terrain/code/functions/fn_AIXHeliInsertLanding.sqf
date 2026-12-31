@@ -156,7 +156,7 @@ _g addEventHandler [
 		if (!isNull (_v getVariable 'QS_assignedHelipad')) then {
 			deleteVehicle (['CONTEXT',(_v getVariable 'QS_assignedHelipad'),'MISSION_CLEANUP','fn_AIXHeliInsertLanding.sqf:157',[]] call QS_fnc_vehicleDespawnLog);
 		};
-		if ((allPlayers inAreaArray [_v,500,500,0,FALSE]) isEqualTo []) then {
+		if (((allPlayers - (entities 'HeadlessClient_F')) inAreaArray [_v,500,500,0,FALSE]) isEqualTo []) then {
 			deleteVehicle (['CONTEXT',_v,'MISSION_CLEANUP','fn_AIXHeliInsertLanding.sqf:160',[]] call QS_fnc_vehicleDespawnLog);
 		} else {
 			_v setDamage [1,TRUE];
@@ -201,7 +201,7 @@ if (!isNull (_v getVariable ['QS_heliInsert_supportHeli',objNull])) then {
 						_leader = leader _group;
 						_v = vehicle _leader;
 						deleteVehicleCrew _v;
-						if ((allPlayers inAreaArray [_v,500,500,0,FALSE]) isEqualTo []) then {
+						if (((allPlayers - (entities 'HeadlessClient_F')) inAreaArray [_v,500,500,0,FALSE]) isEqualTo []) then {
 							deleteVehicle (['CONTEXT',_v,'MISSION_CLEANUP','fn_AIXHeliInsertLanding.sqf:205',[]] call QS_fnc_vehicleDespawnLog);
 						} else {
 							_v setDamage [1,TRUE];

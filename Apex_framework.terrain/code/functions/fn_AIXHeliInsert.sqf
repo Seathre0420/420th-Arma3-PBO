@@ -124,7 +124,7 @@ if ((_this param [0,[]]) isEqualTo 'TARU_DELIVER') exitWith {
             // Do not turn calibration into a water/edge/player insertion.
             if (surfaceIsWater _aim || {(_aim # 0) < 50} || {(_aim # 1) < 50} ||
                 {(_aim # 0) > worldSize - 50} || {(_aim # 1) > worldSize - 50} ||
-                {(allPlayers inAreaArray [_aim,50,50,0,FALSE]) isNotEqualTo []}) then {_aim = +_lz;};
+                {((allPlayers - (entities 'HeadlessClient_F')) inAreaArray [_aim,50,50,0,FALSE]) isNotEqualTo []}) then {_aim = +_lz;};
         };
         _aim
     };
@@ -137,7 +137,7 @@ if ((_this param [0,[]]) isEqualTo 'TARU_DELIVER') exitWith {
         (_heli distance2D _aim) <= 20 && {
             if (_rappel) then {abs (((getPosASL _heli) # 2) - ((AGLToASL _aim) # 2) - 25) <= 8}
             else {((getPosATL _heli) # 2) >= 120 && {((getPosATL _heli) # 2) <= 350}}
-        } && {(allPlayers inAreaArray [_aim,50,50,0,FALSE]) isEqualTo []}
+        } && {((allPlayers - (entities 'HeadlessClient_F')) inAreaArray [_aim,50,50,0,FALSE]) isEqualTo []}
     };
     _heli limitSpeed 18;
     private _positionBy = diag_tickTime + 20;
@@ -304,7 +304,7 @@ if ((_this param [0,[]]) isEqualTo 'TARU_DELIVER') exitWith {
     _releaseComplete = TRUE;
     private _outBy = diag_tickTime + 180;
     waitUntil {uiSleep 2; !(call _fn_owned) || {!alive _heli} || {!canMove _heli} || {!alive _pilot} ||
-        {(_heli distance2D _lz) > 1400 && {(allPlayers inAreaArray [_heli,500,500,0,FALSE]) isEqualTo []}} || {diag_tickTime >= _outBy}};
+        {(_heli distance2D _lz) > 1400 && {((allPlayers - (entities 'HeadlessClient_F')) inAreaArray [_heli,500,500,0,FALSE]) isEqualTo []}} || {diag_tickTime >= _outBy}};
     if (call _fn_owned) then {
         {if (!isNull _x && {!(_x call _fn_exempt)}) then {QS_garbageCollector pushBackUnique [_x,'DELAYED_DISCREET',time + 180];};} forEach ((units _pilots) + [_heli]);
     };
@@ -375,7 +375,7 @@ for '_x' from 0 to 99 step 1 do {
 	if (
 		((nearestObjects [_HLZ,[_helipadType],75,TRUE]) isEqualTo []) &&
 		{((nearestTerrainObjects [_HLZ,['TREE','SMALL TREE'],15,FALSE,TRUE]) isEqualTo [])} &&
-		{((allPlayers findIf {((_x distance2D _HLZ) < 50)}) isEqualTo -1)} &&
+		{(((allPlayers - (entities 'HeadlessClient_F')) findIf {((_x distance2D _HLZ) < 50)}) isEqualTo -1)} &&
 		{((_HLZ distance2D _position) < 300)}
 	) exitWith {_foundHLZ = TRUE;};
 };
@@ -524,7 +524,7 @@ _heliGroup addEventHandler [
 ];
 private _supportGroup = grpNull;
 if (_useSupport) then {
-	if ((count allPlayers) > 10) then {
+	if ((count (allPlayers - (entities 'HeadlessClient_F'))) > 10) then {
 		_supportSpawnPosition = _heli getRelPos [100,90];
 		_supportSpawnPosition set [2,50];
 		_supportHeli = createVehicle [QS_core_vehicles_map getOrDefault [toLowerANSI _supportType,_supportType],_supportSpawnPosition,[],0,'FLY'];

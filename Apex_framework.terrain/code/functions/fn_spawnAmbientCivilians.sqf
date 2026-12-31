@@ -12,7 +12,7 @@ Description:
 
 	Spawn ambient civilians
 ______________________________________________________/*/
-if ((count allPlayers) >= 50) exitwith {};
+if ((count (allPlayers - (entities 'HeadlessClient_F'))) >= 50) exitwith {};
 params [
 	'_centerPos',
 	'_centerRad',

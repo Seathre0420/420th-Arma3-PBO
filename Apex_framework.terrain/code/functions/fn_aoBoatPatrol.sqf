@@ -40,7 +40,7 @@ for '_i' from 0 to 1 step 1 do {
 			clearWeaponCargoGlobal _boat;
 			clearItemCargoGlobal _boat;
 			clearBackpackCargoGlobal _boat;
-			if ((count allPlayers) < 30) then {
+			if ((count (allPlayers - (entities 'HeadlessClient_F'))) < 30) then {
 				[_boat] call (missionNamespace getVariable 'QS_fnc_downgradeVehicleWeapons');
 			} else {
 				if ((random 1) > 0.5) then {

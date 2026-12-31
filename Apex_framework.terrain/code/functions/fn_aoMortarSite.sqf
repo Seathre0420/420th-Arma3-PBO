@@ -17,7 +17,7 @@ _aoPos = missionNamespace getVariable 'QS_aoPos';
 _aoSize = missionNamespace getVariable 'QS_aoSize';
 private _multiplier = 0.75;
 private _spawnPos = [0,0,0];
-private _allPlayers = allPlayers;
+private _allPlayers = allPlayers - (entities 'HeadlessClient_F');
 for '_x' from 0 to 19 step 1 do {
 	_spawnPos = ['RADIUS',_aoPos,(_aoSize * _multiplier),'LAND',[8,0,0.1,5,0,FALSE,objNull],FALSE,[],[],FALSE] call (missionNamespace getVariable 'QS_fnc_findRandomPos');
 	if (

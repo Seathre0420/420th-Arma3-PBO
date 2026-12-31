@@ -24,7 +24,7 @@ missionNamespace setVariable ['QS_aoDisplayName',(_ao # 1),TRUE];
 
 /*/======================================================================= SET CURRENT AO SIZE/*/
 
-private _playerCount = count allPlayers;
+private _playerCount = count (allPlayers - (entities 'HeadlessClient_F'));
 _bigTerrain = worldName in ['Altis'];
 private _aoSize = [350,400] select _bigTerrain;
 if (_playerCount > 10) then {
@@ -136,7 +136,7 @@ if (_nearestLocations isNotEqualTo []) then {
 	if ((missionNamespace getVariable ['QS_missionConfig_AmbCiv',1]) isNotEqualTo 0) then {
 		missionNamespace setVariable [
 			'QS_primaryObjective_civilians',
-			([(locationPosition _nearestLocation),300,'FOOT',([10,5] select ((count allPlayers) > 40)),FALSE] call (missionNamespace getVariable 'QS_fnc_spawnAmbientCivilians')),
+			([(locationPosition _nearestLocation),300,'FOOT',([10,5] select ((count (allPlayers - (entities 'HeadlessClient_F'))) > 40)),FALSE] call (missionNamespace getVariable 'QS_fnc_spawnAmbientCivilians')),
 			FALSE
 		];
 	};

@@ -57,7 +57,7 @@ if (_sectorData isEqualType []) exitWith {
 	private _aoSize = _areaOrRadiusInterrupt * 2;
 	private _aoSizeIncrement = 5;
 	private _checkVisibleDistance = 500;
-	private _players = allPlayers;
+	private _players = allPlayers - (entities 'HeadlessClient_F');
 	private _playersOnGround = (_players unitsBelowHeight 25) select {((side _x) in [WEST,CIVILIAN,SIDEFRIENDLY])};
 	for '_x' from 0 to 1 step 0 do {
 		_position = ['RADIUS',_centerPos,_aoSize,'LAND',[1.5,0,0.5,3,0,FALSE,objNull],TRUE,[],[],FALSE] call (missionNamespace getVariable 'QS_fnc_findRandomPos');
@@ -99,7 +99,7 @@ if (_sectorData isEqualType []) exitWith {
 									(['O_Heli_Transport_04_covered_F','O_Heli_Transport_04_covered_black_F'] select (worldName isEqualTo 'Tanoa')),
 									0.75,
 									[],
-									(((random 1) > 0.85) && ((count allPlayers) > 10)),
+									(((random 1) > 0.85) && ((count _players) > 10)),
 									(['O_Heli_Attack_02_dynamicLoadout_F','O_Heli_Attack_02_dynamicLoadout_black_F'] select (worldName isEqualTo 'Tanoa')),
 									(units _grp),
 									FALSE
@@ -191,7 +191,7 @@ if (_sectorData isEqualType 0) exitWith {
 		private _iterations = 0;
 		private _radiusIncrement = 5;
 		private _checkVisibleDistance = 500;
-		private _players = allPlayers;
+		private _players = allPlayers - (entities 'HeadlessClient_F');
 		private _playersOnGround = (_players unitsBelowHeight 25) select {((side _x) in [WEST,CIVILIAN,SIDEFRIENDLY])};
 		for '_x' from 0 to 1 step 0 do {
 			_position = ['RADIUS',_centerPos,_radius,'LAND',[1.5,0,0.5,3,0,FALSE,objNull],TRUE,[],[],FALSE] call (missionNamespace getVariable 'QS_fnc_findRandomPos');
@@ -288,7 +288,7 @@ if (_sectorData isEqualType 0) exitWith {
 		private _aoSizeIncrement = 5;
 		private _positionFound = FALSE;
 		private _checkVisibleDistance = 500;
-		private _players = allPlayers;
+		private _players = allPlayers - (entities 'HeadlessClient_F');
 		private _playersOnGround = (_players unitsBelowHeight 25) select {((side _x) in [WEST,CIVILIAN,SIDEFRIENDLY])};
 		private _randomPos = [0,0,0];
 		for '_x' from 0 to 1 step 0 do {
@@ -400,7 +400,7 @@ if (_sectorData isEqualType 0) exitWith {
 		private _maxAttempts = 300;
 		private _radiusIncrement = 5;
 		private _checkVisibleDistance = 300;
-		private _players = allPlayers;
+		private _players = allPlayers - (entities 'HeadlessClient_F');
 		private _playersOnGround = (_players unitsBelowHeight 25) select {((side _x) in [WEST,CIVILIAN,SIDEFRIENDLY])};
 		for '_x' from 0 to 1 step 0 do {
 			_position = ['RADIUS',_attackPosition,_radius,'LAND',[1.5,0,0.5,3,0,FALSE,objNull],TRUE,[],[],FALSE] call (missionNamespace getVariable 'QS_fnc_findRandomPos');

@@ -13,8 +13,9 @@ Description:
 	Spawn an enemy CAS jet with some routines
 ______________________________________________________*/
 
-_playerJetCount = count (allPlayers select {((toLowerANSI (typeOf (vehicle _x))) in QS_core_classNames_planeTypesCAS_lower)});
-if ((count allPlayers) < 20)  exitWith {};
+private _humans = allPlayers - (entities 'HeadlessClient_F');
+_playerJetCount = count (_humans select {((toLowerANSI (typeOf (vehicle _x))) in QS_core_classNames_planeTypesCAS_lower)});
+if ((count _humans) < 20)  exitWith {};
 if (_playerJetCount isEqualTo 0) exitWith {};
 private _jetSelect = selectRandomWeighted [
 // 	'O_Plane_Fighter_02_Stealth_F',([0,0.1] select (_playerJetCount > 1)),

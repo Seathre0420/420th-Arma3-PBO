@@ -15,13 +15,13 @@ _________________________________________________/*/
 
 params ['_type','_quantity','_total',['_viperGroup',grpNull]];
 _unitTypes = ['viper_types_2'] call QS_data_listUnits;
-private _lowPop = (count allPlayers) < 15;
+private _lowPop = (count (allPlayers - (entities 'HeadlessClient_F'))) < 15;
 if (_type in ['CLASSIC','SC']) exitWith {
 	private _centerPos = missionNamespace getVariable ['QS_aoPos',[0,0,0]];
 	private _aoSize = missionNamespace getVariable ['QS_aoSize',[0,0,0]];
 	private _iterations = 0;
 	private _checkVisibleDistance = 500;
-	private _players = allPlayers;
+	private _players = allPlayers - (entities 'HeadlessClient_F');
 	private _playersOnGround = (_players unitsBelowHeight 25) select {((side _x) in [WEST,CIVILIAN,SIDEFRIENDLY])};
 	private _position1 = [0,0,0];
 	for '_x' from 0 to 1 step 0 do {

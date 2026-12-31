@@ -23,7 +23,7 @@ if (_type isEqualTo 'MANAGE') exitWith {
 		if ((missionNamespace getVariable ['QS_virtualSectors_data',[]]) isNotEqualTo []) then {
 			private _tickTime = diag_tickTime;
 			private _unitsBelowHeight = allUnits unitsBelowHeight 10;
-			private _allPlayers = allPlayers;
+			private _allPlayers = allPlayers - (entities 'HeadlessClient_F');
 			private _playersAO = _allPlayers inAreaArray [(missionNamespace getVariable 'QS_virtualSectors_centroid'),((missionNamespace getVariable 'QS_aoSize') * 1.25),((missionNamespace getVariable 'QS_aoSize') * 1.25),0,FALSE];
 			private _sectorData = [];
 			private _sectorData_public = [];

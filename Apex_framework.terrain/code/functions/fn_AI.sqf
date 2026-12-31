@@ -441,7 +441,7 @@ if (_mode in ['DROP_RESET','DROP_SPAWN','DROP_TRACK','DROP_TICK']) exitWith {
 		private _safe = (_spawn # 0) > 50 && {(_spawn # 1) > 50} &&
 			{(_spawn # 0) < worldSize - 50} && {(_spawn # 1) < worldSize - 50} &&
 			{!surfaceIsWater _spawn} &&
-			{(allPlayers inAreaArray [_spawn,_exclusion,_exclusion,0,FALSE]) isEqualTo []};
+			{((allPlayers - (entities 'HeadlessClient_F')) inAreaArray [_spawn,_exclusion,_exclusion,0,FALSE]) isEqualTo []};
 		if (!_safe) exitWith {+_landing};
 		_spawn
 	};
@@ -1171,7 +1171,7 @@ private _fn_casualties = {
 	if (_now < (_state get 'nextCasualty')) exitWith {};
 	_state set ['nextCasualty',_now + 10];
 	private _final = (_state get 'factor') <= 0;
-	private _down = allPlayers select {
+	private _down = (allPlayers - (entities 'HeadlessClient_F')) select {
 		isPlayer _x && {alive _x} && {(side (group _x)) isEqualTo WEST} &&
 		{(lifeState _x) isEqualTo 'INCAPACITATED'} && {isNull (objectParent _x)} &&
 		{(_x distance2D (_state get 'pos')) < ((_state get 'radius') + 500)}
@@ -1692,7 +1692,7 @@ if (_mode isEqualTo 'AIR') exitWith {
 			if (isNull _heli || {_phase isEqualTo 'OUT' &&
 				{_now > _deadline || {!alive _heli} || {!canMove _heli} ||
 					{(_heli distance2D _lz) > 1500 &&
-						{(allPlayers inAreaArray [_heli,500,500,0,FALSE]) isEqualTo []}}}}) then {
+						{((allPlayers - (entities 'HeadlessClient_F')) inAreaArray [_heli,500,500,0,FALSE]) isEqualTo []}}}}) then {
 				// Native deferred cleanup leaves a stuck aircraft visible and lets
 				// a flyable one finish leaving. No new worker survives this record.
 				{
@@ -2074,7 +2074,8 @@ if (_mode isEqualTo 'WORK') exitWith {
 			{(_point distance2D _pos) < (_radius + 500)} && {!([_point,_goal,25] call QS_fnc_waterIntersect)}
 		}] call QS_fnc_spawnGroup;
 		private _empty = _slots param [0,[]];
-		if (_empty isNotEqualTo [] && {!surfaceIsWater _empty} && {(allPlayers inAreaArray [_empty,400,400,0,FALSE]) isEqualTo []} && {[_empty,allPlayers] call _fn_concealed} && {isClass (configFile >> 'CfgVehicles' >> _class)} && {call _fn_admit}) then {
+		private _viewers = allPlayers - (entities 'HeadlessClient_F');
+		if (_empty isNotEqualTo [] && {!surfaceIsWater _empty} && {(_viewers inAreaArray [_empty,400,400,0,FALSE]) isEqualTo []} && {[_empty,_viewers] call _fn_concealed} && {isClass (configFile >> 'CfgVehicles' >> _class)} && {call _fn_admit}) then {
 			private _vehicle = [[_class,_empty,[],0,'NONE']] call _fn_createRegisteredVehicle;
 			if (!isNull _vehicle) then {
 				private _crew = grpNull;
@@ -2124,7 +2125,7 @@ if (_mode isEqualTo 'WORK') exitWith {
 		private _class = QS_core_vehicles_map getOrDefault ['o_heli_transport_04_covered_f','O_Heli_Transport_04_covered_F'];
 		_entry = _landing getPos [2200,random 360];
 		_entry set [2,150];
-		if ((_entry # 0) > 50 && {(_entry # 1) > 50} && {(_entry # 0) < worldSize - 50} && {(_entry # 1) < worldSize - 50} && {(_entry distance2D (markerPos 'QS_marker_base_marker')) > 1200} && {(allPlayers inAreaArray [_entry,600,600,0,FALSE]) isEqualTo []} && {isClass (configFile >> 'CfgVehicles' >> _class)} && {getNumber (configFile >> 'CfgVehicles' >> _class >> 'transportSoldier') >= _quantity}) then {
+		if ((_entry # 0) > 50 && {(_entry # 1) > 50} && {(_entry # 0) < worldSize - 50} && {(_entry # 1) < worldSize - 50} && {(_entry distance2D (markerPos 'QS_marker_base_marker')) > 1200} && {((allPlayers - (entities 'HeadlessClient_F')) inAreaArray [_entry,600,600,0,FALSE]) isEqualTo []} && {isClass (configFile >> 'CfgVehicles' >> _class)} && {getNumber (configFile >> 'CfgVehicles' >> _class >> 'transportSoldier') >= _quantity}) then {
 			_pilots = createGroup [EAST,TRUE];
 			_cargo = createGroup [EAST,TRUE];
 			if (!isNull _pilots && {!isNull _cargo}) then {
@@ -2323,7 +2324,7 @@ _friendlySides = [_west,_civilian,_sideFriendly];
 private _QS_updateGeneralInfoDelay = 10;
 private _QS_updateGeneralInfoCheckDelay = _QS_uiTime + _QS_updateGeneralInfoDelay;
 private _QS_diag_fps = round diag_fps;
-private _QS_allPlayers = allPlayers;
+private _QS_allPlayers = allPlayers - (entities 'HeadlessClient_F');
 private _QS_allPlayersCount = count _QS_allPlayers;
 private _QS_allGroups = allGroups;
 private _QS_allGroupsCount = count _QS_allGroups;
@@ -2834,8 +2835,9 @@ _groupEventLocalHC = {
 			if (_forEachIndex isEqualTo 3) then {
 				{
 					_unitData = _x;
-					_unitData params ['_unit','_unitSkill','_unitSkills','_unitAI','_unitPos','_unitAnimCoef','_unitStamina'];
+					_unitData params ['_unit','_unitSkill','_unitSkills','_unitAI','_unitPos','_unitAnimCoef','_unitStamina','_behaviorEnabled'];
 					if (alive _unit) then {
+						_unit setVariable ['QS_AI_UNIT_enabled',_behaviorEnabled,FALSE];
 						_unit setVariable ['QS_AI_UNIT',FALSE,FALSE];
 						_unit setSkill _unitSkill;
 						{
@@ -2978,7 +2980,7 @@ for '_x' from 0 to 1 step 0 do {
 	/*/Get general data/*/
 	if (_QS_uiTime > _QS_updateGeneralInfoCheckDelay) then {
 		_QS_diag_fps = round diag_fps;
-		_QS_allPlayers = allPlayers;
+		_QS_allPlayers = allPlayers - (entities 'HeadlessClient_F');
 		_QS_allPlayersCount = count _QS_allPlayers;
 		_QS_allGroups = allGroups;
 		_QS_allGroupsCount = count _QS_allGroups;
@@ -3219,6 +3221,7 @@ for '_x' from 0 to 1 step 0 do {
 								_unitData pushBack (['Down','Up','Middle','Auto'] find (unitPos _unit));
 								_unitData pushBack (getAnimSpeedCoef _unit);
 								_unitData pushBack ([0,1] select (isStaminaEnabled _unit));
+								_unitData pushBack (_unit getVariable ['QS_AI_UNIT_enabled',FALSE]);
 								_unitsData pushBack _unitData;
 							} forEach (units _grp);
 							_grpData pushBack _unitsData;

@@ -21,24 +21,25 @@ params [
 
 if ((isNull _target) || {isNull _reportingGroup}) exitWith {};
 
-private _aiOwners = missionNamespace getVariable ['QS_system_AI_owners',[2]];
-if (
-	isRemoteExecuted &&
-	{(remoteExecutedOwner isNotEqualTo 2)} &&
-	{
-		(!(_aiOwners isEqualType [])) ||
-		{(!(remoteExecutedOwner in _aiOwners))} ||
-		{((groupOwner _reportingGroup) isNotEqualTo remoteExecutedOwner)}
-	}
-) exitWith {};
+// A headless sender can appear as zero. Resolve its group on the server,
+// including when the engine does not mark the HC call as remote.
+private _sender = remoteExecutedOwner;
+private _owner = groupOwner _reportingGroup;
+private _remote = isRemoteExecuted || {_sender > 2} || {_owner > 2};
+if (_remote && {_sender isNotEqualTo 2} && {
+	(_owner <= 2) ||
+	{_sender isNotEqualTo 0 && {_sender isNotEqualTo _owner}} ||
+	{!(_owner in (missionNamespace getVariable ['QS_headlessClients',[]]))} ||
+	{((entities 'HeadlessClient_F') findIf {isPlayer _x && {owner _x isEqualTo _owner}}) < 0}
+}) exitWith {};
 
 private _rateLimited = FALSE;
-if (isRemoteExecuted) then {
+if (_remote) then {
 	private _rateLimits = missionNamespace getVariable ['QS_AI_targetsIntel_rateLimits',createHashMap];
 	if ((count _rateLimits) > 128) then {
 		_rateLimits = createHashMap;
 	};
-	private _senderKey = str remoteExecutedOwner;
+	private _senderKey = str (if (_sender isEqualTo 0) then {_owner} else {_sender});
 	private _rateState = _rateLimits getOrDefault [_senderKey,[diag_tickTime,0]];
 	if (diag_tickTime >= ((_rateState # 0) + 1)) then {
 		_rateState = [diag_tickTime,0];

@@ -42,7 +42,7 @@ if (_worldName isEqualTo 'Tanoa') then {
 private _spawnPos = [0,0,0];
 private _foundSpawnPos = FALSE;
 private _unitTypes = ['grid_units_2'] call QS_data_listUnits;
-private _allPlayers = allPlayers;
+private _allPlayers = allPlayers - (entities 'HeadlessClient_F');
 private _playersCount = count _allPlayers;
 private _enemyGrp = grpNull;
 private _enemyUnitType = '';

@@ -53,7 +53,7 @@ if ((random 1) > 0) then {
 };
 private _foundHLZ = FALSE;
 private _HLZ = [0,0,0];
-private _allPlayers = allPlayers;
+private _allPlayers = allPlayers - (entities 'HeadlessClient_F');
 _helipadType = 'Land_HelipadEmpty_F';
 for '_x' from 0 to 99 step 1 do {
 	_HLZ = [_position,0,300,17,0,0.5,0] call (missionNamespace getVariable 'QS_fnc_findSafePos');

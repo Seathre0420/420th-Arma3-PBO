@@ -14,7 +14,7 @@ Description:
 ____________________________________________________________________________/*/
 
 params [['_aoState',1],['_aoDisplayName',''],['_aoPolygon',[]],['_aoGridMarkers',[]],['_a',[]],['_b',0],['_c',0],['_d',0],['_e',0],['_f',0],['_g',0],['_h',0],['_i',0],['_j',0],['_k',0]];
-_players = allPlayers;
+_players = allPlayers - (entities 'HeadlessClient_F');
 _playersCount = count _players;
 diag_log format ['***** DEBUG ***** GRID AO PREPARING * %1 *****',_this];
 missionNamespace setVariable ['QS_grid_aoCentroid',(_aoPolygon call (missionNamespace getVariable 'QS_fnc_geomPolygonCentroid')),TRUE];

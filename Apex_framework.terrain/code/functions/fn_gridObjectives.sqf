@@ -38,7 +38,7 @@ if (_type isEqualTo 'GRID_MARKERS') exitWith {
 	_objectiveCode = {
 		params ['_gridMarkers','_gridMarkersCount','_duration'];
 		private _c = 0;
-		_playerCount = count allPlayers;
+		_playerCount = count (allPlayers - (entities 'HeadlessClient_F'));
 		private _requiredCount = (15 + (round (_playerCount / 2))) min (_gridMarkersCount - 3);
 		if (diag_tickTime > _duration) then {
 			_requiredCount = round (_requiredCount / 2);

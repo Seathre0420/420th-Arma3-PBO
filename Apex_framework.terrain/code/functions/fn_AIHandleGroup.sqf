@@ -766,7 +766,7 @@ if (
 // Added Code
 								private _didFire = FALSE;
 // End Updated Code
-								_allPlayerCount = count allPlayers;
+								_allPlayerCount = count (allPlayers - (entities 'HeadlessClient_F'));
 								private _cooldown = 0;
 								if (_allPlayerCount < 20) then {
 									_cooldown = 360 + (random 360);

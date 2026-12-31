@@ -113,7 +113,7 @@ for '_x' from 0 to (_numberOfSectors - 1) step 1 do {
 };
 diag_log '***** SC INIT * 4 *****';
 comment 'Create AO Mortar Pit';
-if (((count allPlayers) > 20) || {((random 1) > 0.75)}) then {
+if (((count (allPlayers - (entities 'HeadlessClient_F'))) > 20) || {((random 1) > 0.75)}) then {
 	private _mortarPit = [(missionNamespace getVariable 'QS_AOpos')] call (missionNamespace getVariable 'QS_fnc_aoMortarPit');
 	if (_mortarPit isNotEqualTo []) then {
 		{
@@ -130,9 +130,9 @@ comment 'Create AO AA Sites';
 private _aaArray = [];
 private _aaTypes = ['O_APC_Tracked_02_AA_F','O_APC_Tracked_02_AA_F','O_APC_Tracked_02_AA_F','B_APC_Tracked_01_AA_F','O_APC_Tracked_02_AA_F'];
 private _aaCount = 1;
-if (((count allPlayers) > 20) || {((random 1) > 0.75)}) then {
+if (((count (allPlayers - (entities 'HeadlessClient_F'))) > 20) || {((random 1) > 0.75)}) then {
 	_aaCount = 1;
-	if ((count allPlayers) > 40) then {
+	if ((count (allPlayers - (entities 'HeadlessClient_F'))) > 40) then {
 		_aaCount = 2;
 	};
 	for '_x' from 1 to _aaCount step 1 do {

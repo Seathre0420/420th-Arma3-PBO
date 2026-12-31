@@ -48,7 +48,7 @@ const active = executable(defend);
 assert.equal((active.match(/_defendPlayerCount\s*=/g) || []).length, 1);
 assert(!active.includes('_allPlayersCount'));
 const loop = active.slice(active.indexOf("for '_x' from 0 to 1 step 0 do"));
-assert(loop.includes('_allPlayers = allPlayers;'), 'Keep live positions for safe spawns');
+assert(loop.includes("_allPlayers = allPlayers - (entities 'HeadlessClient_F');"), 'Refresh human positions for safe spawns');
 assert(loop.includes("['TARU_POLICY',_defendPlayerCount,"));
 assert(!/count\s+_?allPlayers\b/.test(loop.split("_currentStats set [2")[0]), 'No live population scaling during Defend');
 const tiers = active.match(/_defendTier = \{_defendPlayerCount > _x\} count (\[[\d, ]+\]);/);

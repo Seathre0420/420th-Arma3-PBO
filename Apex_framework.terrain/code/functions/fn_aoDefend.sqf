@@ -132,7 +132,7 @@ isNil {
 };
 if (!_admitted) exitWith {['DEFEND_PAUSED',_generation] call _fn_logDefendSkip;};
 // Match Classic AO's BLUFOR filter, centered on the current AO before markers move to HQ.
-private _allPlayers = allPlayers;
+private _allPlayers = allPlayers - (entities 'HeadlessClient_F');
 private _countRadius = 2 * (missionNamespace getVariable 'QS_aoSize');
 private _countArea = [missionNamespace getVariable 'QS_AOpos',_countRadius,_countRadius,0,FALSE];
 private _defendPlayerCount = {
@@ -427,7 +427,7 @@ if (isNil {missionProfileNamespace getVariable 'QS_defend_stat_2'}) then {
 		saveMissionProfileNamespace;
 	};
 };
-_currentStats = [count _allPlayers,(count (allPlayers inAreaArray [(missionNamespace getVariable 'QS_hqPos'),300,300,0,FALSE])),0,0,_exitSuccess];
+_currentStats = [count _allPlayers,(count (_allPlayers inAreaArray [(missionNamespace getVariable 'QS_hqPos'),300,300,0,FALSE])),0,0,_exitSuccess];
 private _unitGroup = grpNull;
 private _groupLeader = objNull;
 missionNamespace setVariable ['QS_defend_blockTimeout',FALSE,FALSE]; //missionNamespace setVariable ['QS_defend_blockTimeout',((random 1) > 0.95),FALSE];
@@ -498,7 +498,7 @@ for '_x' from 0 to 1 step 0 do {
 	};
 	// MEGA_DEFENSE_CONVERT_END
 // End Updated Code
-	_allPlayers = allPlayers;
+	_allPlayers = allPlayers - (entities 'HeadlessClient_F');
 	_allArray = _allArray select {(alive _x)};
 // Added Code
 	// Infantry movement is owned by the one-second assault worker.
@@ -1552,7 +1552,7 @@ terminate _assaultWorker;
 // End Updated Code
 missionNamespace setVariable ['QS_defend_blockTimeout',FALSE,FALSE];
 if (!_cancelled) then {
-	_currentStats set [2,(count allPlayers)];
+	_currentStats set [2,(count (allPlayers - (entities 'HeadlessClient_F')))];
 	_currentStats set [3,([(missionNamespace getVariable 'QS_HQpos'),300,[WEST],allPlayers,1] call (missionNamespace getVariable 'QS_fnc_serverDetector'))];
 	_currentStats set [4,_exitSuccess];
 	_defendStats = [];
@@ -1598,7 +1598,7 @@ if (!_cancelled) then {sleep 7 + (random 7);};
 	};
 	sleep 0.001;
 } count allGroups;
-if (!_cancelled && {(count allPlayers) > 5}) then {
+if (!_cancelled && {(count (allPlayers - (entities 'HeadlessClient_F'))) > 5}) then {
 	if ((random 1) > 0.666) then {
 		if (isClass (missionConfigFile >> 'CfgSounds' >> 'TheEnd')) then {
 			['playSound','TheEnd'] remoteExec ['QS_fnc_remoteExecCmd',-2,FALSE];

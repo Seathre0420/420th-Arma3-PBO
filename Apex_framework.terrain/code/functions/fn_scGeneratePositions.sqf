@@ -14,7 +14,7 @@ Description:
 ____________________________________________________________________________/*/
 diag_log '***** SC * Generating positions * 0 *****';
 params ['_numberOfSectors','_module_fob_enabled','_scAreaPolygon'];
-private _playerCount = count allPlayers;
+private _playerCount = count (allPlayers - (entities 'HeadlessClient_F'));
 private _aoSize = 10;
 private _minDistBetweenSectors = 600;
 private _minDistFromUsedPositions = 80;
