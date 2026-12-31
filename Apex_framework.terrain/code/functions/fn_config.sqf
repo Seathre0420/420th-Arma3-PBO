@@ -743,7 +743,6 @@ private _weaponsList = configFile >> 'CfgWeapons';
 	['QS_module_objectScale',[],TRUE],
 	['QS_system_updateObjectScale',FALSE,TRUE],
 	['QS_AI_forceTracers',FALSE,TRUE],
-	['QS_hashmap_tracers',createHashMapFromArray (call QS_data_tracers),FALSE],
 	['QS_hashmap_rockets',createHashMapFromArray (call QS_data_rockets),FALSE],
 	['QS_session_weaponsList',((missionProfileNamespace getVariable ['QS_profile_weaponsList',[]]) select {(isClass (_weaponsList >> _x))})],
 	['QS_session_magazineList',[]],

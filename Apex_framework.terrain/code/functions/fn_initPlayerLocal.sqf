@@ -408,7 +408,6 @@ private _weaponsList = configFile >> 'CfgWeapons';
 	['QS_managed_flares',[],FALSE],
 	['QS_client_sendAccuracy',FALSE,FALSE],
 	['QS_client_loadoutTarget',objNull,FALSE],
-	['QS_hashmap_tracers',createHashMapFromArray (call QS_data_tracers),FALSE],
 	['QS_hashmap_rockets',createHashMapFromArray (call QS_data_rockets),FALSE],
 	['QS_session_weaponsList',((missionProfileNamespace getVariable ['QS_profile_weaponsList',[]]) select {(isClass (_weaponsList >> _x))}),FALSE],
 	['QS_session_magazineList',[],FALSE],

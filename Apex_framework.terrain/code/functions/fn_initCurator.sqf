@@ -287,7 +287,6 @@ if (_type isEqualTo 1) then {
 		calculatePlayerVisibilityByFriendly TRUE;
 		player enableAIFeature ['ALL',TRUE];
 		disableRemoteSensors FALSE;
-		missionNamespace setVariable ['QS_hashmap_tracers',(createHashMapFromArray (call QS_data_tracers)),FALSE];
 		
 		//===== Zeus script to handle some stuff
 		

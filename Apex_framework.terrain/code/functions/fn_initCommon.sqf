@@ -119,6 +119,7 @@ uiNamespace setVariable ['rscmissionstatus_buttonclick',compileFinal {TRUE}];
 	['QS_data_virtualCargoPresets','code\config\QS_data_virtualCargoPresets.sqf'],
 	['BIS_HC_path_menu','code\functions\fn_menuHCPath.sqf']
 ];
+missionNamespace setVariable ['QS_hashmap_tracers',createHashMapFromArray (call QS_data_tracers),FALSE];
 QS_hashmap_pullPoints = createHashMapFromArray (call QS_data_pullPoints);
 QS_hashmap_winchAttachPoints = createHashMapFromArray (call QS_data_winchPoints);
 QS_hashmap_animationParams = createHashMapFromArray (call QS_data_animationParams);
